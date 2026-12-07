@@ -37,10 +37,11 @@ export function ProductConfigurator({ product }: ProductConfiguratorProps) {
   const selectedSizeAvailable =
     selectedSizeStock === undefined || selectedSizeStock > 0;
   const isGiftBag = product.artNo === GIFT_BAG_ART_NO;
+  const showOutOfStock =
+    !isGiftBag && (product.inStock === false || !selectedSizeAvailable);
   const canBuy =
-    product.inStock !== false &&
-    selectedSizeAvailable &&
-    (product.sizeOptions.length === 0 || selectedSize != null);
+    isGiftBag ||
+    (!showOutOfStock && (product.sizeOptions.length === 0 || selectedSize != null));
   const displayWeightGrams =
     (selectedSize && product.sizeWeightGrams?.[selectedSize]) ||
     product.weightGrams;
@@ -100,12 +101,12 @@ export function ProductConfigurator({ product }: ProductConfiguratorProps) {
         {!isGiftBag && (
           <p className="text-sm text-brand-muted">{SYNTHETIC_DIAMOND_CAP}</p>
         )}
-        {isGiftBag && canBuy && product.stockAmount !== undefined && (
+        {isGiftBag && product.stockAmount !== undefined && product.stockAmount > 0 && (
           <p className="mt-2 text-sm text-brand-muted">
             В наличии: {product.stockAmount} шт.
           </p>
         )}
-        {product.inStock === false ? (
+        {!isGiftBag && product.inStock === false ? (
           <p className="mt-2 text-sm font-medium text-brand-terracotta">
             Скоро будет
           </p>
@@ -179,11 +180,13 @@ export function ProductConfigurator({ product }: ProductConfiguratorProps) {
           disabled={!canBuy}
           className="flex-1 px-6 py-3.5 bg-brand-terracotta hover:bg-brand-terracotta-logo disabled:cursor-not-allowed disabled:opacity-50 text-white text-sm tracking-widest uppercase transition-colors"
         >
-          {product.inStock === false || !selectedSizeAvailable
+          {showOutOfStock
             ? "Скоро будет"
             : added
               ? "Добавлено ✓"
-              : "В корзину"}
+              : isGiftBag
+                ? "Купить"
+                : "В корзину"}
         </button>
         <button
           type="button"
