@@ -4,6 +4,7 @@ import { BlogArticleLayout } from "@/components/blog/BlogArticleLayout";
 import { ChooseJewelryArticle } from "@/components/blog/articles/ChooseJewelryArticle";
 import { GiftJewelryArticle } from "@/components/blog/articles/GiftJewelryArticle";
 import { SilverTrendArticle } from "@/components/blog/articles/SilverTrendArticle";
+import { SyntheticDiamondsArticle } from "@/components/blog/articles/SyntheticDiamondsArticle";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { BLOG_ARTICLES, getBlogArticle } from "@/lib/blog";
@@ -19,29 +20,8 @@ const ARTICLE_CONTENT: Record<
 > = {
   "osobennosti-brilliantov-novogo-pokoleniya": {
     intro:
-      "В украшениях Синоним вставки обозначаются как «ограненный синтетический алмаз». Масса указывается в граммах.",
-    body: (
-      <>
-        <p>
-          Ограненный синтетический алмаз — это алмаз, полученный в
-          контролируемых условиях и прошедший огранку. В названиях и описаниях
-          изделий всегда указывается, что вставка синтетическая.
-        </p>
-        <p>
-          Масса вставки указывается в граммах.
-        </p>
-        <p>
-          Для изделий с вставками от 0,1 г Синоним участвует в добровольной
-          аттестации качества — дополнительной проверке изделия независимой
-          организацией.
-        </p>
-        <p>
-          В описаниях мы указываем тип вставки, массу в граммах и огранку.
-          Качественно-цветовые характеристики для синтетических вставок не
-          используются.
-        </p>
-      </>
-    ),
+      "В украшениях Синоним вставки обозначаются как «ограненный синтетический алмаз».",
+    body: <SyntheticDiamondsArticle />,
   },
   "kak-vybrat-yuvelirnoe-ukrashenie-v-podarok": {
     intro:

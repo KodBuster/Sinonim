@@ -11,9 +11,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "osobennosti-brilliantov-novogo-pokoleniya",
     title: "Ограненные синтетические алмазы в украшениях Синоним",
     description:
-      "Как обозначаются вставки, в каких единицах указывается масса и что означает добровольная аттестация качества.",
+      "Чем ограненные синтетические алмазы отличаются от природных бриллиантов. Таблица перевода каратов в граммы и информация об аттестации качества.",
     datePublished: "2026-08-05",
-    dateModified: "2026-09-01",
+    dateModified: "2026-12-07",
   },
   {
     slug: "kak-vybrat-yuvelirnoe-ukrashenie-v-podarok",
