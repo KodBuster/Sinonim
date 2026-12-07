@@ -5,6 +5,9 @@ import type {
   AdvantShopProductDetails,
 } from "./types";
 
+export const GIFT_BAG_ART_NO = "12896";
+export const GIFT_BAG_OFFER_ART_NO = "12896-1";
+
 /** Нормализует amount из API (number или numeric string). */
 export function parseAdvantShopAmount(value: unknown): number | undefined {
   if (typeof value === "number" && Number.isFinite(value)) return value;
@@ -112,11 +115,13 @@ export function getAvailableSizePickerSizes(
  * Совпадает с логикой карточки товара (иначе каталог и страница расходятся).
  */
 export function isAdvantShopDetailsInStock(
-  item: Pick<AdvantShopProductDetails, "amount" | "offers" | "sizeColorPicker">,
+  item: Pick<AdvantShopProductDetails, "amount" | "offers" | "sizeColorPicker" | "artNo">,
   category?: CategorySlug,
 ): boolean {
   const sizes = item.sizeColorPicker?.sizes ?? [];
-  const needsSizes = productNeedsSizes(category, sizes.length);
+  // Пакет числится в разделе колец, но его модификация не имеет размера.
+  const needsSizes = sizes.length > 0 ||
+    (item.artNo?.trim() !== GIFT_BAG_ART_NO && productNeedsSizes(category, 0));
   const availableSizes = getAvailableSizePickerSizes(item);
 
   if (hasOfferStockData(item)) {

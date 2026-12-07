@@ -6,6 +6,7 @@ import { CompareButton } from "@/components/compare/CompareButton";
 import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { useCart } from "@/context/CartContext";
 import { trackAddToCart } from "@/lib/analytics/metrika";
+import { GIFT_BAG_ART_NO, GIFT_BAG_OFFER_ART_NO } from "@/lib/advantshop/stock";
 import { formatInsertMassLabel, SYNTHETIC_DIAMOND_CAP } from "@/lib/synthetic-diamond-labels";
 import { formatPrice, type ProductDetails } from "@/lib/products";
 import { useProductSelection } from "./ProductSelectionContext";
@@ -35,6 +36,7 @@ export function ProductConfigurator({ product }: ProductConfiguratorProps) {
       : undefined;
   const selectedSizeAvailable =
     selectedSizeStock === undefined || selectedSizeStock > 0;
+  const isGiftBag = product.artNo === GIFT_BAG_ART_NO;
   const canBuy =
     product.inStock !== false &&
     selectedSizeAvailable &&
@@ -61,7 +63,9 @@ export function ProductConfigurator({ product }: ProductConfiguratorProps) {
       stoneWeight: diamondWeight,
       stoneLabel: cartStoneLabel,
       size: selectedSize,
-      artNo,
+      artNo: isGiftBag && product.offerArtNos?.includes(GIFT_BAG_OFFER_ART_NO)
+        ? GIFT_BAG_OFFER_ART_NO
+        : artNo,
     });
     trackAddToCart({
       id: artNo ?? product.slug,
@@ -93,7 +97,14 @@ export function ProductConfigurator({ product }: ProductConfiguratorProps) {
             </span>
           )}
         </div>
-        <p className="text-sm text-brand-muted">{SYNTHETIC_DIAMOND_CAP}</p>
+        {!isGiftBag && (
+          <p className="text-sm text-brand-muted">{SYNTHETIC_DIAMOND_CAP}</p>
+        )}
+        {isGiftBag && canBuy && product.stockAmount !== undefined && (
+          <p className="mt-2 text-sm text-brand-muted">
+            В наличии: {product.stockAmount} шт.
+          </p>
+        )}
         {product.inStock === false ? (
           <p className="mt-2 text-sm font-medium text-brand-terracotta">
             Скоро будет
